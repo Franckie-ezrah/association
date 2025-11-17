@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diagnostic Associations & Dons – EZRAH7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Diagnostic express pour associations et églises : dons, reçus fiscaux, transparence et organisation.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --card-bg: #ffffff;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --accent-dark: #15803d;
+      --accent-alt: #6366f1;
+      --text-main: #0f172a;
+      --text-soft: #64748b;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #eab308;
+      --warn-soft: #fef9c3;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top left, #e0f2fe 0, transparent 55%),
+        radial-gradient(circle at bottom right, #fee2ff 0, transparent 55%),
+        #f9fafb;
+      color: var(--text-main);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 0;
+      background: rgba(255,255,255,0.9);
+      border-radius: 32px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Colonne gauche : texte et contexte */
+    .sidebar {
+      padding: 26px 26px 20px;
+      border-right: 1px solid rgba(148,163,184,0.35);
+      background:
+        radial-gradient(circle at 0% 0%, #eef2ff 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #dcfce7 0, transparent 55%),
+        #f8fafc;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(148,163,184,0.35);
+      }
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 0%, #bbf7d0 0, #22c55e 40%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 16px 32px rgba(34, 197, 94, 0.55);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15,23,42,0.04);
+      color: var(--text-soft);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(99,102,241,0.09);
+      color: var(--accent-alt);
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .title span {
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 420px;
+    }
+
+    .subtitle strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .pills {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      background: rgba(15,23,42,0.03);
+      font-size: 11px;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-emoji {
+      font-size: 13px;
+    }
+
+    .side-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148,163,184,0.5);
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .side-footer span {
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    /* Colonne droite : le jeu */
+    .game {
+      padding: 22px 22px 20px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(34,197,94,0.18) 0, transparent 55%),
+        radial-gradient(circle at 110% 20%, rgba(129,140,248,0.22) 0, transparent 50%),
+        #020617;
+      color: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(59,130,246,0.15) 0, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(34,197,94,0.18) 0, transparent 60%);
+    }
+
+    .game-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .progress-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(148,163,184,0.95);
+      font-weight: 500;
+    }
+
+    .progress-text {
+      color: rgba(203,213,225,0.95);
+    }
+
+    .time-pill {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.55);
+      background: rgba(15,23,42,0.75);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(226,232,240,0.96);
+    }
+
+    .time-pill span {
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(30,64,175,0.6);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #a3e635, #22c55e);
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
+      transition: width 0.3s ease;
+    }
+
+    .card {
+      margin-top: 10px;
+      background: radial-gradient(circle at 0% 0%, rgba(15,23,42,0.3) 0, rgba(15,23,42,1) 55%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.7);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .q-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(148,163,184,0.95);
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: 13px;
+      color: rgba(203,213,225,0.96);
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: radial-gradient(circle at 0% 0%, rgba(15,23,42,0.85) 0, rgba(15,23,42,1) 60%);
+      color: #e5e7eb;
+      padding: 10px 11px;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .option-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(34,197,94,0.25) 0, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .option-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.9);
+      margin-top: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(34,197,94,0.0);
+      transition: all 0.2s ease;
+    }
+
+    .option-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .option-main {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .option-sub {
+      font-size: 11px;
+      color: rgba(148,163,184,0.95);
+    }
+
+    .option-btn:hover {
+      border-color: rgba(74,222,128,0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 15px 32px rgba(34,197,94,0.32);
+    }
+
+    .option-btn:hover .option-dot {
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34,197,94,0.36);
+    }
+
+    .option-btn:hover::before {
+      opacity: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: rgba(148,163,184,0.9);
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .card-footer strong {
+      color: #e5e7eb;
+    }
+
+    .restart {
+      border: none;
+      background: none;
+      color: rgba(148,163,184,0.95);
+      cursor: pointer;
+      font-size: 11px;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    .restart:hover {
+      color: #f9fafb;
+    }
+
+    /* Résultat */
+    .result-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(148,163,184,0.95);
+      margin-bottom: 6px;
+    }
+
+    .result-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .result-tag.strong {
+      background: var(--accent-soft);
+      color: #15803d;
+      border: 1px solid rgba(22,163,74,0.9);
+    }
+
+    .result-tag.medium {
+      background: var(--warn-soft);
+      color: #854d0e;
+      border: 1px solid rgba(234,179,8,0.8);
+    }
+
+    .result-tag.weak {
+      background: var(--danger-soft);
+      color: #b91c1c;
+      border: 1px solid rgba(239,68,68,0.9);
+    }
+
+    .result-title {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .result-summary {
+      font-size: 13px;
+      color: rgba(226,232,240,0.98);
+      margin-bottom: 8px;
+    }
+
+    .result-list {
+      margin: 8px 0 12px;
+      padding-left: 16px;
+    }
+
+    .result-list li {
+      font-size: 12px;
+      color: rgba(203,213,225,0.98);
+      margin-bottom: 4px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .cta-btn {
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 12px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: rgba(22,163,74,0.9);
+      color: white;
+      box-shadow: 0 16px 32px rgba(22,163,74,0.55);
+    }
+
+    .cta-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(22,163,74,0.65);
+    }
+
+    .cta-secondary {
+      background: rgba(15,23,42,0.85);
+      border-color: rgba(148,163,184,0.8);
+      color: #e5e7eb;
+    }
+
+    .cta-secondary:hover {
+      background: rgba(15,23,42,0.98);
+    }
+
+    .cta-ghost {
+      background: transparent;
+      border-color: rgba(148,163,184,0.6);
+      color: rgba(203,213,225,0.96);
+    }
+
+    .cta-ghost:hover {
+      background: rgba(15,23,42,0.95);
+      color: #e5e7eb;
+    }
+
+    .cta-icon {
+      font-size: 14px;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(148,163,184,0.9);
+    }
+
+    .hint span {
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="logo-circle">E7</div>
+          <div>
+            <div class="brand-name">EZRAH7</div>
+            <div class="brand-sub">Associations & digital</div>
+          </div>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Diagnostic ludique
+        </div>
+      </div>
+
+      <div>
+        <div class="tagline">
+          Associations & églises
+        </div>
+        <h1 class="title">
+          Où en êtes-vous sur vos <span>dons & reçus fiscaux&nbsp;?</span>
+        </h1>
+        <p class="subtitle">
+          En quelques questions simples, faites le point sur vos <strong>habitudes de terrain</strong> :
+          comptage des espèces, reçus fiscaux, suivi des dons, organisation.
+          Le but n’est pas de vous juger, mais de vous aider à y voir plus clair.
+        </p>
+      </div>
+
+      <div class="pills">
+        <div class="pill">
+          <span class="pill-emoji">🧾</span>
+          Reçus fiscaux & transparence
+        </div>
+        <div class="pill">
+          <span class="pill-emoji">🤝</span>
+          Confiance des donateurs
+        </div>
+        <div class="pill">
+          <span class="pill-emoji">💻</span>
+          Outils & digitalisation
+        </div>
+        <div class="pill">
+          <span class="pill-emoji">⏱️</span>
+          3–5 minutes
+        </div>
+      </div>
+
+      <div class="side-footer">
+        Conçu par <span>Franckies Marimoutou</span>, chef de mission en cabinet d’expertise comptable
+        et accompagnant digital pour associations et églises. À la fin, vous pourrez, si vous le souhaitez,
+        <span>poser une question</span> ou <span>réserver un échange gratuit</span>.
+      </div>
+    </section>
+
+    <section class="game">
+      <div class="game-inner">
+        <div class="game-header">
+          <div class="progress-meta">
+            <div class="progress-label">Diagnostic en cours</div>
+            <div class="progress-text">
+              Question <span id="progress-current">1</span> / <span id="progress-total">6</span>
+            </div>
+          </div>
+          <div class="time-pill">
+            ⏱️ <span>3–5 minutes</span>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+
+        <!-- Carte questions -->
+        <div class="card" id="card-question">
+          <div class="q-eyebrow" id="q-eyebrow"></div>
+          <div class="q-title" id="q-title"></div>
+          <div class="q-text" id="q-text"></div>
+          <div class="options" id="options"></div>
+          <div class="card-footer">
+            <span>Vos réponses restent <strong>anonymes</strong> sur cet outil.</span>
+            <button type="button" class="restart" id="btn-restart">Recommencer</button>
+          </div>
+        </div>
+
+        <!-- Carte résultat -->
+        <div class="card hidden" id="card-result">
+          <div class="result-kicker">Bilan express</div>
+          <div class="result-tag" id="result-tag">Profil</div>
+          <h2 class="result-title" id="result-title"></h2>
+          <p class="result-summary" id="result-summary"></p>
+          <ul class="result-list" id="result-list"></ul>
+
+          <div class="cta-row">
+            <a class="cta-btn cta-primary" href="https://calendly.com/franckies-m" target="_blank" rel="noopener">
+              <span class="cta-icon">📅</span>
+              <span>Réserver 20 minutes avec moi</span>
+            </a>
+            <a class="cta-btn cta-secondary" href="https://tally.so/r/aQQ5BZ" target="_blank" rel="noopener">
+              <span class="cta-icon">💬</span>
+              <span>Poser une question (réponse sous 24h)</span>
+            </a>
+            <a class="cta-btn cta-ghost" href="https://ezrah7.fr" target="_blank" rel="noopener">
+              <span class="cta-icon">🌐</span>
+              <span>Retourner sur ezrah7.fr</span>
+            </a>
+          </div>
+
+          <div class="hint">
+            Ce bilan est volontairement synthétique. <span>En échangeant ensemble, on peut le transformer en plan concret</span>
+            et adapté à votre association ou votre église.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        eyebrow: "Votre contexte",
+        title: "Quel type d’association ou d’église êtes-vous ?",
+        text: "Cela n’a pas d’impact spirituel… mais cela peut changer certaines obligations administratives.",
+        options: [
+          { label: "Église / association cultuelle (1905)", sub: "Culte public, dons souvent défiscalisables.", tag: "neutre" },
+          { label: "Association 1901 à vocation culturelle / caritative", sub: "Activités sociales, culturelles, humanitaires…", tag: "neutre" },
+          { label: "Autre type d’association", sub: "Vous recevez des dons, mais sans statut cultuel direct.", tag: "neutre" },
+          { label: "Je ne suis pas sûr(e) du statut exact", sub: "Vous n’êtes pas le seul·la dans ce cas.", tag: "inter" }
+        ]
+      },
+      {
+        eyebrow: "Reçus fiscaux",
+        title: "Délivrez-vous des reçus fiscaux à vos donateurs ?",
+        text: "Les reçus fiscaux sont un outil de confiance… mais aussi de responsabilité.",
+        options: [
+          { label: "Oui, de manière régulière et structurée", sub: "Selon des règles connues et partagées.", tag: "fort" },
+          { label: "Oui, mais pas de façon systématique", sub: "Certaines situations restent floues.", tag: "inter" },
+          { label: "Non, jamais", sub: "Vous n’émettez pas de reçus fiscaux aujourd’hui.", tag: "inter" },
+          { label: "Je ne sais pas si nous pouvons en délivrer", sub: "L’éligibilité des dons n’est pas claire.", tag: "fragile" }
+        ]
+      },
+      {
+        eyebrow: "Outils & pratiques",
+        title: "Comment sont générés vos reçus fiscaux ?",
+        text: "Le bon outil ne fait pas tout, mais il peut sécuriser et simplifier vos démarches.",
+        options: [
+          { label: "Avec un logiciel ou une plateforme dédiée", sub: "Suivi des donateurs, historique, exports possibles.", tag: "fort" },
+          { label: "Avec un modèle Word / Excel rempli à la main", sub: "Vous faites au mieux avec le temps disponible.", tag: "inter" },
+          { label: "À la main / au cas par cas", sub: "Peu de standardisation d’un reçu à l’autre.", tag: "fragile" },
+          { label: "Nous ne délivrons pas de reçus fiscaux", sub: "Ce point n’est pas encore à l’agenda.", tag: "inter" }
+        ]
+      },
+      {
+        eyebrow: "Espèces & confiance",
+        title: "Comment sont comptés les dons en espèces ?",
+        text: "C’est souvent ici que se jouent la confiance interne et la transparence.",
+        options: [
+          { label: "Toujours à 2 personnes, avec un document de comptage", sub: "Comptage double, signé ou tracé.", tag: "fort" },
+          { label: "Souvent à 2, mais sans procédure écrite", sub: "Les habitudes sont bonnes, mais pas formalisées.", tag: "inter" },
+          { label: "Le plus souvent par 1 seule personne", sub: "Peu rassurant en cas de question ou de contrôle.", tag: "fragile" },
+          { label: "Nous recevons très peu ou pas d’espèces", sub: "L’essentiel passe par des moyens dématérialisés.", tag: "neutre" }
+        ]
+      },
+      {
+        eyebrow: "Vue d’ensemble",
+        title: "Avez-vous une vision globale de vos dons ?",
+        text: "Espèces, chèques, virements, dons en ligne… l’enjeu est de pouvoir expliquer simplement ce qui est reçu.",
+        options: [
+          { label: "Oui, dans un outil unique ou un tableau structuré", sub: "Vous retrouvez facilement qui a donné quoi, et comment.", tag: "fort" },
+          { label: "Partiellement : plusieurs tableaux à recoller", sub: "La vision globale demande du temps et des manipulations.", tag: "inter" },
+          { label: "Non, chaque canal est suivi à part", sub: "Difficile de raconter l’ensemble de l’histoire des dons.", tag: "fragile" },
+          { label: "Je ne sais pas vraiment", sub: "Vous n’avez pas une vue d’ensemble claire aujourd’hui.", tag: "fragile" }
+        ]
+      },
+      {
+        eyebrow: "Ressenti",
+        title: "Comment vous sentez-vous sur vos pratiques actuelles ?",
+        text: "Il n’y a pas de bonne ou de mauvaise réponse, seulement un ressenti honnête.",
+        options: [
+          { label: "Plutôt serein·e", sub: "Vous avez le sentiment que les choses sont globalement en ordre.", tag: "fort" },
+          { label: "Mi-serein·e, mi-préoccupé·e", sub: "Vous sentez qu’il y a des zones à éclaircir.", tag: "inter" },
+          { label: "Peu serein·e", sub: "Vous avez conscience de fragilités importantes.", tag: "fragile" },
+          { label: "Difficile à dire", sub: "Vous manquez de visibilité sur la façon dont tout est géré.", tag: "inter" }
+        ]
+      }
+    ];
+
+    const progressCurrent = document.getElementById("progress-current");
+    const progressTotal = document.getElementById("progress-total");
+    const progressBar = document.getElementById("progress-bar");
+
+    const cardQuestion = document.getElementById("card-question");
+    const cardResult = document.getElementById("card-result");
+
+    const qEyebrow = document.getElementById("q-eyebrow");
+    const qTitle = document.getElementById("q-title");
+    const qText = document.getElementById("q-text");
+    const optionsContainer = document.getElementById("options");
+    const btnRestart = document.getElementById("btn-restart");
+
+    const resultTag = document.getElementById("result-tag");
+    const resultTitle = document.getElementById("result-title");
+    const resultSummary = document.getElementById("result-summary");
+    const resultList = document.getElementById("result-list");
+
+    let currentIndex = 0;
+    let tags = [];
+
+    progressTotal.textContent = questions.length.toString();
+
+    function updateProgress() {
+      progressCurrent.textContent = (currentIndex + 1).toString();
+      const ratio = currentIndex / questions.length;
+      const percent = Math.max(8, ratio * 100);
+      progressBar.style.width = percent + "%";
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      qEyebrow.textContent = q.eyebrow;
+      qTitle.textContent = q.title;
+      qText.textContent = q.text;
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const dot = document.createElement("div");
+        dot.className = "option-dot";
+
+        const labelWrap = document.createElement("div");
+        labelWrap.className = "option-label";
+
+        const main = document.createElement("div");
+        main.className = "option-main";
+        main.textContent = opt.label;
+
+        const sub = document.createElement("div");
+        sub.className = "option-sub";
+        sub.textContent = opt.sub;
+
+        labelWrap.appendChild(main);
+        labelWrap.appendChild(sub);
+
+        btn.appendChild(dot);
+        btn.appendChild(labelWrap);
+
+        btn.addEventListener("click", () => handleAnswer(opt.tag));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateProgress();
+    }
+
+    function handleAnswer(tag) {
+      tags.push(tag);
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function computeProfile(tags) {
+      let fort = 0, inter = 0, fragile = 0;
+      tags.forEach((t) => {
+        if (t === "fort") fort++;
+        if (t === "inter") inter++;
+        if (t === "fragile") fragile++;
+      });
+
+      if (fragile >= 3 || (fragile >= 2 && inter >= 2)) {
+        return {
+          level: "weak",
+          tagText: "Profil à sécuriser",
+          title: "Des bases à sécuriser rapidement",
+          summary:
+            "Vos réponses montrent que vos pratiques reposent beaucoup sur les habitudes des personnes et peu sur un cadre structuré. C’est très courant… mais cela peut vous exposer en cas de contrôle ou de changement de trésorier.",
+          points: [
+            "Certaines étapes clés (comptage, suivi des dons, reçus fiscaux) semblent peu formalisées ou difficiles à retracer.",
+            "En cas d’absence ou de départ d’un responsable, la continuité pourrait être compliquée à assurer.",
+            "Un accompagnement ciblé permettrait de sécuriser l’association, de rassurer les donateurs et les autorités, tout en protégeant les personnes impliquées."
+          ]
+        };
+      }
+
+      if (fragile >= 1 || inter >= 3) {
+        return {
+          level: "medium",
+          tagText: "Profil à consolider",
+          title: "Des bases présentes, mais à consolider",
+          summary:
+            "Vous avez déjà des pratiques intéressantes et des habitudes qui vont dans le bon sens. En même temps, plusieurs réponses laissent penser que tout n’est pas encore parfaitement clair, documenté ou centralisé.",
+          points: [
+            "Certaines zones semblent bien tenues, d’autres reposent davantage sur la mémoire des personnes.",
+            "Vous gagneriez à poser quelques règles simples : comment on compte, comment on suit, comment on archive et comment on explique les choses.",
+            "Avec un accompagnement léger, vous pourriez transformer ces bonnes bases en un fonctionnement vraiment serein et transmissible."
+          ]
+        };
+      }
+
+      return {
+        level: "strong",
+        tagText: "Profil solide",
+        title: "Des bases solides, à faire grandir sereinement",
+        summary:
+          "Vos réponses montrent que vous avez déjà posé des bases structurées : vous êtes attentifs à la manière dont les dons sont comptés, suivis et restitués, et vous avez probablement une vraie culture de transparence.",
+        points: [
+          "Vous avez pris au sérieux la question des dons et des reçus fiscaux, avec un minimum d’outils et de procédures.",
+          "Il reste peut-être à formaliser davantage certains points pour que tout ne repose pas sur quelques personnes clés.",
+          "Vous êtes dans une très bonne position pour aller plus loin : optimisation des outils, simplification pour les équipes, meilleure communication vers les donateurs et les autorités."
+        ]
+      };
+    }
+
+    function showResult() {
+      // Barre de progression pleine
+      progressCurrent.textContent = questions.length.toString();
+      progressBar.style.width = "100%";
+
+      const profile = computeProfile(tags);
+
+      cardQuestion.classList.add("hidden");
+      cardResult.classList.remove("hidden");
+
+      resultTag.textContent = profile.tagText;
+      resultTag.classList.remove("strong", "medium", "weak");
+      if (profile.level === "strong") resultTag.classList.add("strong");
+      if (profile.level === "medium") resultTag.classList.add("medium");
+      if (profile.level === "weak") resultTag.classList.add("weak");
+
+      resultTitle.textContent = profile.title;
+      resultSummary.textContent = profile.summary;
+
+      resultList.innerHTML = "";
+      profile.points.forEach((p) => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        resultList.appendChild(li);
+      });
+    }
+
+    function restart() {
+      tags = [];
+      currentIndex = 0;
+      cardResult.classList.add("hidden");
+      cardQuestion.classList.remove("hidden");
+      progressBar.style.width = "8%";
+      renderQuestion();
+    }
+
+    btnRestart.addEventListener("click", restart);
+
+    // Initialisation
+    renderQuestion();
+  </script>
+</body>
+</html>
